@@ -1,17 +1,20 @@
-# AGENTS.md — wellmanifest/streamline
+# AGENTS.md
 
-HOME wellmanifest, shape domain_pack.
-ADOPT wellmanifest/{modularity, priority, poa, policy-dsl, nohardcode, reuse, performance, dsl, new-project}.
+<!-- wellmanifest:source-links:v1 -->
+## Managed standard sources
 
-## Rules
+- Repository: `wellmanifest/streamline`
+- Local adoption manifest: [.governance/manifest.json](.governance/manifest.json)
+- Host contract: [.governance/agent-hosts.json](.governance/agent-hosts.json)
 
-1. This pack is **abstract**. No product or repository name appears in `docs/STANDARD.md`,
-   `schemas/**` or `src/streamline.py`. Adopter profiles live in `examples/` only.
-2. Do not redefine what another pack owns: layer vocabulary belongs to `modularity`, tiers to
-   `priority`, processes to `poa`. Cite and use them.
-3. The checker only reads files. `plan` is propose-only. Neither grants authority.
-4. Every finding code in `src/streamline.py` `CATALOG` is documented in `docs/STANDARD.md`.
-   A rule nothing tests is a defect: add the test in the same change.
-5. `schemas/streamline-profile.schema.v1.json` and `validate_profile` must agree; the test suite
-   asserts it on the shipped example and on mutations.
-6. A daemon or CI service that runs the checker is a `runtime_service` and does not home here.
+<!-- end wellmanifest:source-links:v1 -->
+
+This repository follows the `wellmanifest/new-project` policy-as-code standard.
+Fail-closed. Do not write code until this contract is followed.
+
+1. Read `AGENTS.md` and `.governance/manifest.json`.
+2. Allocate tickets only through `./project/new-ticket.sh`. Never commit on `main` or a dirty primary checkout.
+3. Work in a canonical worktree v5 (`.worktrees/ticket-NNN--slug`).
+4. Stay inside that ticket's `intent.json` `allowedPaths`.
+5. Put every final result in the owning repository through its ticket: reports and analyses under `docs/` per `wellmanifest/docs`, error runbooks under `errors/` per `wellmanifest/logs`, and runtime leases under `.subactor/leases/`. Never leave outputs or state only in `~/.local/state`, `/tmp`, or scratchpads.
+6. Run `./project/governance-check.sh` before claiming done.
